@@ -28,6 +28,6 @@
   "methods": [{"name": "health", "command": ["bin/onekvm-firewall", "--health"], "timeout_seconds": 5}],
   "settings_schema": {"type": "object", "additionalProperties": false, "properties": {}},
   "secret_fields": [],
-  "resource_limits": {"memory_max": "4M", "cpu_quota": "1%", "tasks_max": 2, "limit_nofile": 16},
+  "resource_limits": {"memory_max": "16M", "cpu_quota": "25%", "tasks_max": 8, "limit_nofile": 64},
   "healthcheck": {"type": "exec", "command": ["bin/onekvm-firewall", "--health"], "timeout_seconds": 5}
 }
