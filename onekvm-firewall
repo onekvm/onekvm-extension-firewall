@@ -2,4 +2,17 @@
 # The runtime has no resident process. OneKVM owns policy and confirmation
 # and installs it with the system nft.
 set -eu
-/usr/sbin/nft --version >/dev/null
+case "${1:-}" in
+    --health)
+        # nft opens a netlink socket before handling even --version.
+        if [ ! -f /usr/sbin/nft ] || [ ! -x /usr/sbin/nft ]; then
+            printf '%s\n' 'nft executable is unavailable' >&2
+            exit 1
+        fi
+        printf '{"ok":true}\n'
+        ;;
+    *)
+        printf 'usage: %s --health\n' "$0" >&2
+        exit 2
+        ;;
+esac
